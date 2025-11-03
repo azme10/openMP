@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenMP Laboratory Experiments</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-microchip"></i>
+                    <h1>OpenMP Laboratory</h1>
+                </div>
+                <div class="system-info">
+                    <div class="info-badge">
+                        <i class="fas fa-server"></i>
+                        <span id="cpuCount">16 Processors</span>
+                    </div>
+                    <div class="info-badge">
+                        <i class="fas fa-layer-group"></i>
+                        <span id="threadCount">16 Threads</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="overview">
+                <i class="fas fa-home"></i>
+                <span>Overview</span>
+            </button>
+            <button class="tab-btn" data-tab="lab1">
+                <i class="fas fa-flask"></i>
+                <span>Lab 1: Clauses</span>
+            </button>
+            <button class="tab-btn" data-tab="lab2">
+                <i class="fas fa-chart-line"></i>
+                <span>Lab 2: Reduction</span>
+            </button>
+            <button class="tab-btn" data-tab="lab3">
+                <i class="fas fa-calculator"></i>
+                <span>Lab 3: Primes</span>
+            </button>
+            <button class="tab-btn" data-tab="docs">
+                <i class="fas fa-book"></i>
+                <span>Documentation</span>
+            </button>
+        </nav>
+
+        <!-- Overview Tab -->
+        <div class="tab-content active" id="overview">
+            <div class="hero">
+                <h2>🎓 OpenMP Performance Analysis Suite</h2>
+                <p class="subtitle">Comprehensive parallel programming experiments with real-time performance metrics</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon lab1-color">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <h3>Lab 1: Variable Clauses</h3>
+                    <p>Explore OpenMP data-sharing attributes: private, firstprivate, shared, and reduction clauses.</p>
+                    <div class="card-stats">
+                        <span class="stat"><i class="fas fa-check-circle"></i> 6 Tests</span>
+                        <span class="stat"><i class="fas fa-clock"></i> ~30s</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="switchTab('lab1')">
+                        <i class="fas fa-play"></i> Start Lab 1
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon lab2-color">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>Lab 2: Reduction Performance</h3>
+                    <p>Compare synchronization methods: reduction vs atomic vs critical sections with massive arrays.</p>
+                    <div class="card-stats">
+                        <span class="stat"><i class="fas fa-database"></i> Up to 100M elements</span>
+                        <span class="stat"><i class="fas fa-clock"></i> ~3min</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="switchTab('lab2')">
+                        <i class="fas fa-play"></i> Start Lab 2
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon lab3-color">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Lab 3: Prime Numbers</h3>
+                    <p>Parallel prime number generation using Sieve of Eratosthenes and dynamic scheduling.</p>
+                    <div class="card-stats">
+                        <span class="stat"><i class="fas fa-hashtag"></i> Up to 100K primes</span>
+                        <span class="stat"><i class="fas fa-clock"></i> ~2min</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="switchTab('lab3')">
+                        <i class="fas fa-play"></i> Start Lab 3
+                    </button>
+                </div>
+            </div>
+
+            <div class="highlights">
+                <h3><i class="fas fa-trophy"></i> Key Results</h3>
+                <div class="highlights-grid">
+                    <div class="highlight-card">
+                        <div class="highlight-number">1,156x</div>
+                        <div class="highlight-label">Reduction faster than Critical</div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="highlight-number">30.7x</div>
+                        <div class="highlight-label">Speedup for 100K primes</div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="highlight-number">100M</div>
+                        <div class="highlight-label">Elements tested in Lab 2</div>
+                    </div>
+                    <div class="highlight-card">
+                        <div class="highlight-number">5.5x</div>
+                        <div class="highlight-label">Average speedup achieved</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lab 1 Tab -->
+        <div class="tab-content" id="lab1">
+            <div class="lab-header">
+                <h2><i class="fas fa-flask"></i> Lab 1: Variable Clauses</h2>
+                <p>Understanding OpenMP data-sharing attributes and variable scope</p>
+            </div>
+
+            <div class="control-panel">
+                <button class="btn btn-success" onclick="runLab(1)">
+                    <i class="fas fa-play-circle"></i> Run Lab 1
+                </button>
+                <button class="btn btn-secondary" onclick="viewCode(1)">
+                    <i class="fas fa-code"></i> View Source Code
+                </button>
+            </div>
+
+            <div class="lab-description">
+                <h3>Experiments</h3>
+                <div class="experiment-list">
+                    <div class="experiment-item">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <strong>Test 1:</strong> Without clauses (default behavior)
+                            <span class="badge">Shared by default</span>
+                        </div>
+                    </div>
+                    <div class="experiment-item">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <strong>Test 2:</strong> Private clause
+                            <span class="badge">Uninitialized copies</span>
+                        </div>
+                    </div>
+                    <div class="experiment-item">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <strong>Test 3:</strong> FirstPrivate clause
+                            <span class="badge">Initialized copies</span>
+                        </div>
+                    </div>
+                    <div class="experiment-item">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <strong>Test 4:</strong> Shared clause
+                            <span class="badge">Race conditions</span>
+                        </div>
+                    </div>
+                    <div class="experiment-item">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <strong>Test 5:</strong> Combined clauses
+                            <span class="badge">Multiple attributes</span>
+                        </div>
+                    </div>
+                    <div class="experiment-item">
+                        <i class="fas fa-check"></i>
+                        <div>
+                            <strong>Test 6:</strong> Inside/Outside regions
+                            <span class="badge">Scope analysis</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="output-section" id="lab1-output">
+                <h3><i class="fas fa-terminal"></i> Output</h3>
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <span class="terminal-dot" style="background: #ff5f56;"></span>
+                        <span class="terminal-dot" style="background: #ffbd2e;"></span>
+                        <span class="terminal-dot" style="background: #27c93f;"></span>
+                        <span class="terminal-title">lab1_helloworld</span>
+                    </div>
+                    <pre class="terminal-content" id="lab1-terminal">Click "Run Lab 1" to execute the experiments...</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lab 2 Tab -->
+        <div class="tab-content" id="lab2">
+            <div class="lab-header">
+                <h2><i class="fas fa-chart-line"></i> Lab 2: Reduction Performance</h2>
+                <p>Comparing synchronization methods: reduction, atomic, and critical</p>
+            </div>
+
+            <div class="control-panel">
+                <button class="btn btn-success" onclick="runLab(2)">
+                    <i class="fas fa-play-circle"></i> Run Lab 2
+                </button>
+                <button class="btn btn-secondary" onclick="viewCode(2)">
+                    <i class="fas fa-code"></i> View Source Code
+                </button>
+                <div class="info-text">
+                    <i class="fas fa-info-circle"></i>
+                    This may take 2-3 minutes to complete
+                </div>
+            </div>
+
+            <div class="lab-description">
+                <h3>Array Sizes Tested</h3>
+                <div class="array-sizes">
+                    <div class="size-badge">1K</div>
+                    <div class="size-badge">10K</div>
+                    <div class="size-badge">100K</div>
+                    <div class="size-badge">1M</div>
+                    <div class="size-badge">10M</div>
+                    <div class="size-badge">100M</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3><i class="fas fa-chart-bar"></i> Performance Comparison</h3>
+                <canvas id="lab2-chart"></canvas>
+            </div>
+
+            <div class="output-section" id="lab2-output">
+                <h3><i class="fas fa-terminal"></i> Output</h3>
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <span class="terminal-dot" style="background: #ff5f56;"></span>
+                        <span class="terminal-dot" style="background: #ffbd2e;"></span>
+                        <span class="terminal-dot" style="background: #27c93f;"></span>
+                        <span class="terminal-title">lab2_reduction</span>
+                    </div>
+                    <pre class="terminal-content" id="lab2-terminal">Click "Run Lab 2" to execute performance tests...</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lab 3 Tab -->
+        <div class="tab-content" id="lab3">
+            <div class="lab-header">
+                <h2><i class="fas fa-calculator"></i> Lab 3: Prime Numbers</h2>
+                <p>Parallel prime number generation with different algorithms</p>
+            </div>
+
+            <div class="control-panel">
+                <button class="btn btn-success" onclick="runLab(3)">
+                    <i class="fas fa-play-circle"></i> Run Lab 3
+                </button>
+                <button class="btn btn-secondary" onclick="viewCode(3)">
+                    <i class="fas fa-code"></i> View Source Code
+                </button>
+            </div>
+
+            <div class="lab-description">
+                <h3>Test Cases</h3>
+                <div class="test-cases">
+                    <div class="test-case">
+                        <div class="test-number">10</div>
+                        <div class="test-label">primes</div>
+                    </div>
+                    <div class="test-case">
+                        <div class="test-number">100</div>
+                        <div class="test-label">primes</div>
+                    </div>
+                    <div class="test-case">
+                        <div class="test-number">1K</div>
+                        <div class="test-label">primes</div>
+                    </div>
+                    <div class="test-case">
+                        <div class="test-number">10K</div>
+                        <div class="test-label">primes</div>
+                    </div>
+                    <div class="test-case">
+                        <div class="test-number">100K</div>
+                        <div class="test-label">primes</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3><i class="fas fa-chart-line"></i> Speedup Analysis</h3>
+                <canvas id="lab3-chart"></canvas>
+            </div>
+
+            <div class="output-section" id="lab3-output">
+                <h3><i class="fas fa-terminal"></i> Output</h3>
+                <div class="terminal">
+                    <div class="terminal-header">
+                        <span class="terminal-dot" style="background: #ff5f56;"></span>
+                        <span class="terminal-dot" style="background: #ffbd2e;"></span>
+                        <span class="terminal-dot" style="background: #27c93f;"></span>
+                        <span class="terminal-title">lab3_primes</span>
+                    </div>
+                    <pre class="terminal-content" id="lab3-terminal">Click "Run Lab 3" to execute prime number tests...</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Documentation Tab -->
+        <div class="tab-content" id="docs">
+            <div class="lab-header">
+                <h2><i class="fas fa-book"></i> Documentation</h2>
+                <p>Complete guides and references for OpenMP programming</p>
+            </div>
+
+            <div class="docs-grid">
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Getting Started</h3>
+                    <p>Quick start guide to compile and run all experiments</p>
+                    <button class="btn btn-outline" onclick="openDoc('GETTING_STARTED.md')">
+                        <i class="fas fa-external-link-alt"></i> Open Guide
+                    </button>
+                </div>
+
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Final Report</h3>
+                    <p>Comprehensive analysis with all results and conclusions</p>
+                    <button class="btn btn-outline" onclick="openDoc('FINAL_REPORT.md')">
+                        <i class="fas fa-external-link-alt"></i> Open Report
+                    </button>
+                </div>
+
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Quick Reference</h3>
+                    <p>OpenMP syntax, patterns, and best practices cheat sheet</p>
+                    <button class="btn btn-outline" onclick="openDoc('QUICK_REFERENCE.md')">
+                        <i class="fas fa-external-link-alt"></i> Open Reference
+                    </button>
+                </div>
+
+                <div class="doc-card">
+                    <div class="doc-icon">
+                        <i class="fas fa-info-circle"></i>
+                    </div>
+                    <h3>README</h3>
+                    <p>Full documentation with implementation details</p>
+                    <button class="btn btn-outline" onclick="openDoc('README.md')">
+                        <i class="fas fa-external-link-alt"></i> Open README
+                    </button>
+                </div>
+            </div>
+
+            <div class="key-concepts">
+                <h3><i class="fas fa-lightbulb"></i> Key Concepts</h3>
+                <div class="concepts-grid">
+                    <div class="concept-card">
+                        <h4>Variable Clauses</h4>
+                        <ul>
+                            <li><code>private</code> - Uninitialized copy per thread</li>
+                            <li><code>firstprivate</code> - Initialized copy per thread</li>
+                            <li><code>shared</code> - Single shared variable</li>
+                            <li><code>reduction</code> - Optimized accumulation</li>
+                        </ul>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Synchronization</h4>
+                        <ul>
+                            <li><code>reduction</code> - Best for sum/product (⭐⭐⭐⭐⭐)</li>
+                            <li><code>atomic</code> - Lightweight updates (⭐⭐⭐)</li>
+                            <li><code>critical</code> - Mutual exclusion (⭐)</li>
+                            <li><code>barrier</code> - Thread synchronization</li>
+                        </ul>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Scheduling</h4>
+                        <ul>
+                            <li><code>static</code> - Uniform work distribution</li>
+                            <li><code>dynamic</code> - Variable work distribution</li>
+                            <li><code>guided</code> - Decreasing chunk sizes</li>
+                            <li><code>auto</code> - Compiler decides</li>
+                        </ul>
+                    </div>
+                    <div class="concept-card">
+                        <h4>Best Practices</h4>
+                        <ul>
+                            <li>Always measure performance</li>
+                            <li>Specify data-sharing explicitly</li>
+                            <li>Minimize synchronization</li>
+                            <li>Balance overhead vs benefit</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>OpenMP Labs</h4>
+                    <p>Comprehensive parallel programming experiments</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#" onclick="switchTab('lab1')">Lab 1</a>
+                    <a href="#" onclick="switchTab('lab2')">Lab 2</a>
+                    <a href="#" onclick="switchTab('lab3')">Lab 3</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="https://www.openmp.org/" target="_blank">OpenMP.org</a>
+                    <a href="https://github.com" target="_blank">GitHub</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 OpenMP Laboratory Experiments. Built with ❤️ for learning parallel programming.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

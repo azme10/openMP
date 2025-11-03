@@ -1,0 +1,19 @@
+# Compiled binaries
+lab1_helloworld
+lab2_reduction
+lab3_primes
+
+# Object files
+*.o
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
